@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Fleetline — Vehicle tracking</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="Fleetline home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M5 19.5h22l-2-7a3 3 0 0 0-2.9-2.2H10A3 3 0 0 0 7.1 12.5l-2.1 7ZM5 19.5v5h3m19-5v5h-3M8 24.5h16M9 15h14M11 20h.1m9.8 0h.1"/></svg>
+        </span>
+        <span class="brand-copy"><strong>fleetline</strong><small>FLEET OPERATIONS</small></span>
+      </a>
+
+      <div class="nav-caption">WORKSPACE</div>
+      <nav class="navigation" aria-label="Main navigation">
+        <a class="nav-item active" href="#overview" aria-current="page">
+          <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>Overview
+        </a>
+        <a class="nav-item" href="#fleet">
+          <svg viewBox="0 0 24 24"><path d="M3.5 16v-3.5l2-5h13l2 5V16M3.5 13h17M6 16v3m12-3v3M7 10h10"/><circle cx="7" cy="16" r="1"/><circle cx="17" cy="16" r="1"/></svg>Vehicles<span class="nav-count" id="nav-count">0</span>
+        </a>
+        <a class="nav-item" href="#activity">
+          <svg viewBox="0 0 24 24"><path d="M4 17.5 9 12l3.5 3.5L20 7M14.5 7H20v5.5"/></svg>Location activity
+        </a>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-note">
+        <span class="note-icon"><svg viewBox="0 0 24 24"><path d="M12 3.5 20 7v5c0 4.5-3.1 7.1-8 9-4.9-1.9-8-4.5-8-9V7l8-3.5Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <div><strong>Your fleet, in focus.</strong><p>Location data stays in your local database.</p></div>
+      </div>
+      <div class="sidebar-footer"><span class="status-dot"></span> LOCAL SYSTEM <span class="version">· v1.0</span></div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div>
+        <div class="topbar-right">
+          <span class="system-status"><i></i>System operational</span>
+          <span class="avatar" aria-label="Fleet manager">FM</span>
+        </div>
+      </header>
+
+      <section class="page-content">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow"><span class="live-pulse"></span> FLEET OVERVIEW</div>
+            <h1>Good day, Fleet Manager <span class="wave">✳</span></h1>
+            <p class="subtitle">Here’s what’s happening across your vehicles.</p>
+          </div>
+          <button class="button button-primary" id="add-vehicle-button">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            Add vehicle
+          </button>
+        </div>
+
+        <section class="stats-grid" aria-label="Fleet summary">
+          <article class="stat-card">
+            <div class="stat-label">TOTAL VEHICLES <span class="stat-icon blue"><svg viewBox="0 0 24 24"><path d="M3.5 16v-3.5l2-5h13l2 5V16M3.5 13h17M6 16v3m12-3v3M7 10h10"/><circle cx="7" cy="16" r="1"/><circle cx="17" cy="16" r="1"/></svg></span></div>
+            <div class="stat-value" id="total-count">0</div><div class="stat-foot">Vehicles in your fleet</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-label">ON THE MOVE <span class="stat-icon green"><svg viewBox="0 0 24 24"><path d="M4 17.5 9 12l3.5 3.5L20 7M14.5 7H20v5.5"/></svg></span></div>
+            <div class="stat-value" id="moving-count">0</div><div class="stat-foot"><span class="foot-indicator green-text">●</span> Updated in the last 15 min</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-label">PARKED <span class="stat-icon amber"><svg viewBox="0 0 24 24"><path d="M7 20V4h6a5 5 0 0 1 0 10H7"/></svg></span></div>
+            <div class="stat-value" id="parked-count">0</div><div class="stat-foot">Latest speed under 1 km/h</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-label">NO SIGNAL <span class="stat-icon gray"><svg viewBox="0 0 24 24"><path d="M4 9a12 12 0 0 1 16 0M7 12a7.5 7.5 0 0 1 10 0m-7 3a3 3 0 0 1 4 0M12 19h.01"/></svg></span></div>
+            <div class="stat-value" id="offline-count">0</div><div class="stat-foot">No location received yet</div>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <article class="panel fleet-panel" id="fleet">
+            <div class="panel-heading">
+              <div><h2>Fleet vehicles</h2><p>Your registered vehicles and latest status</p></div>
+              <label class="search-box">
+                <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+                <input id="vehicle-search" type="search" placeholder="Search vehicles..." aria-label="Search vehicles">
+                <kbd>/</kbd>
+              </label>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>VEHICLE</th><th>REGISTRATION</th><th>LAST LOCATION</th><th>SPEED</th><th>STATUS</th><th></th></tr></thead>
+                <tbody id="vehicle-table">
+                  <tr><td class="empty-state" colspan="6"><span class="loading-mark"></span>Loading your fleet...</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="panel-bottom"><span id="vehicle-summary">Showing 0 vehicles</span><button class="text-button" id="clear-search" hidden>Clear search</button></div>
+          </article>
+
+          <aside class="panel activity-panel" id="activity">
+            <div class="panel-heading activity-heading"><div><h2>Recent activity</h2><p>Latest location updates</p></div><span class="activity-live"><i></i> LATEST</span></div>
+            <div class="activity-list" id="activity-list">
+              <div class="activity-empty"><span class="activity-empty-icon"><svg viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></svg></span><strong>No location updates yet</strong><span>Updates will appear here as your vehicles report in.</span></div>
+            </div>
+            <button class="activity-footer" id="refresh-button"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9a7 7 0 0 1 11.8-2L20 12M4 12l2.7 5a7 7 0 0 0 11.8-2"/></svg>Refresh locations</button>
+          </aside>
+        </section>
+
+        <footer class="page-footer"><span>Fleetline Vehicle Tracking</span><span>Data stored securely on this device <i>·</i> SQLite database</span></footer>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="vehicle-dialog" class="modal">
+    <form id="vehicle-form" novalidate>
+      <div class="modal-top">
+        <span class="modal-icon"><svg viewBox="0 0 24 24"><path d="M3.5 16v-3.5l2-5h13l2 5V16M3.5 13h17M6 16v3m12-3v3M7 10h10"/></svg></span>
+        <button type="button" class="icon-button" data-close-dialog aria-label="Close dialog"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </div>
+      <h2>Add a vehicle</h2>
+      <p class="modal-description">Register a vehicle to start tracking its location.</p>
+      <div class="form-grid">
+        <label class="form-field full-width">Registration number<input name="registration" placeholder="e.g. FL-2048" maxlength="16" required autocomplete="off"></label>
+        <label class="form-field">Make<input name="make" placeholder="e.g. Toyota" maxlength="60" required></label>
+        <label class="form-field">Model<input name="model" placeholder="e.g. Hilux" maxlength="60" required></label>
+        <label class="form-field full-width">Model year<input name="year" type="number" min="1900" placeholder="e.g. 2024" required></label>
+      </div>
+      <p class="form-error" id="vehicle-form-error" role="alert"></p>
+      <div class="modal-actions"><button type="button" class="button button-secondary" data-close-dialog>Cancel</button><button type="submit" class="button button-primary" id="save-vehicle-button">Save vehicle</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="location-dialog" class="modal">
+    <form id="location-form" novalidate>
+      <div class="modal-top">
+        <span class="modal-icon location-modal-icon"><svg viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></svg></span>
+        <button type="button" class="icon-button" data-close-dialog aria-label="Close dialog"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </div>
+      <h2>Update vehicle location</h2>
+      <p class="modal-description" id="location-vehicle-name"></p>
+      <div class="form-grid">
+        <label class="form-field">Latitude<input name="latitude" type="number" step="any" min="-90" max="90" placeholder="e.g. 37.7749" required></label>
+        <label class="form-field">Longitude<input name="longitude" type="number" step="any" min="-180" max="180" placeholder="e.g. -122.4194" required></label>
+        <label class="form-field full-width">Speed (km/h)<input name="speed" type="number" step="any" min="0" max="400" value="0" required></label>
+      </div>
+      <p class="form-hint">Coordinates can be copied from your GPS device or map app. The update time is recorded automatically.</p>
+      <p class="form-error" id="location-form-error" role="alert"></p>
+      <div class="modal-actions"><button type="button" class="button button-secondary" data-close-dialog>Cancel</button><button type="submit" class="button button-primary" id="save-location-button">Save location</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="history-dialog" class="modal history-modal">
+    <div class="modal-top">
+      <span class="modal-icon location-modal-icon"><svg viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></svg></span>
+      <button type="button" class="icon-button" data-close-dialog aria-label="Close dialog"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <h2 id="history-title">Location history</h2>
+    <p class="modal-description">Most recent GPS coordinates received for this vehicle.</p>
+    <div class="history-list" id="history-list"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
